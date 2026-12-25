@@ -19,13 +19,26 @@ footer{text-align:center;font-size:12px;color:#777;padding:20px 20px 90px}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--c);padding:10px}
 .sticky a{display:block;text-align:center;background:#fff;color:var(--c);font-weight:700;font-size:19px;padding:13px;border-radius:10px;text-decoration:none}
 </style></head><body>
-<div class="ribbon">Sample page. Your business name, phone, photos and service area go here.</div>
-<header><h1>Sample Plumbing</h1><p>Repairs, drains, water heaters and remodels</p>
+<div class="ribbon" id="rb">Sample page. Your business name, phone, photos and service area go here.</div>
+<header><h1 id="nm">Sample Plumbing</h1><p>Repairs, drains, water heaters and remodels</p>
 <a class="btn call" href="tel:+15550100100">Call (555) 010-0100</a><a class="btn text" href="sms:+15550100100">Text us</a></header>
 <section><h2>What we do</h2><ul><li>Leaks and burst pipes</li><li>Drain cleaning</li><li>Water heater repair and install</li><li>Fixtures and remodel plumbing</li><li>Free written estimates</li></ul></section>
 <section><div class="box"><h2>Hours</h2>Mon-Fri 7:00 am - 6:00 pm<br>Sat 8:00 am - 2:00 pm<br>Emergency calls: call the number above</div></section>
-<section><h2>Service area</h2><div class="map">Map and the towns you serve</div></section>
+<section><h2>Service area</h2><div class="map" id="mp">Map and the towns you serve</div></section>
 <section><h2>Get a free quote</h2><p>Tap the button, tell us what you need and where. We call you back.</p><a class="btn call" style="background:var(--c);color:#fff" href="mailto:quote@example.com?subject=Quote%20request">Request a quote</a></section>
 <footer>Sample one-page site layout by Kitebrook. Everything on this page is a placeholder.</footer>
 <div class="sticky"><a href="tel:+15550100100">Tap to call</a></div>
+<script>
+(function(){try{
+var q=new URLSearchParams(location.search);
+var n=(q.get("name")||"").replace(/[<>]/g,"").trim().slice(0,60);
+var c=(q.get("city")||"").replace(/[<>]/g,"").trim().slice(0,40);
+if(n){
+ document.getElementById("nm").textContent=n;
+ document.title=n+" - sample page";
+ document.getElementById("rb").textContent="Sample page made for "+n+". Phone, photos and details below are placeholders; yours go here.";
+}
+if(c){document.getElementById("mp").textContent="Serving "+c+" and nearby towns (map goes here)";}
+}catch(e){}})();
+</script>
 </body></html>
